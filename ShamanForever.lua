@@ -1290,6 +1290,15 @@ ev:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
 		if want ~= profileName then selectProfile(want) end
 		if not ns.isClass() then root:Hide(); return end
 		isActive = true
+		-- Local, one-time preference change requested for this installation, not an upstream migration.
+		if not acct.localTotemicCallIdleApplied then
+			elementOpts("projection").idleWhen = "nototem"
+			acct.localTotemicCallIdleApplied = true
+		end
+		if not acct.localActionTipsAlwaysApplied then
+			db.totemBar.tips = "always"
+			acct.localActionTipsAlwaysApplied = true
+		end
 		-- Off from before a reload or relog: set before anything starts, so nothing shows or plays
 		local char = P.char()
 		if char and char.off == true then
